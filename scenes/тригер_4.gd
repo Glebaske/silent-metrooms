@@ -4,9 +4,8 @@ extends Node
 
 @export var condition_visible_node: Node3D
 
-@export var node_to_delete_1: Node
-@export var node_to_delete_2: Node
-@export var node_to_delete_3: Node
+# Оставлен только один объект для удаления
+@export var node_to_delete: Node
 
 @export var node_to_enable: Node3D
 
@@ -37,9 +36,8 @@ func _physics_process(_delta: float) -> void:
 		_activate_and_destroy()
 
 func _activate_and_destroy() -> void:
-	for node in [node_to_delete_1, node_to_delete_2, node_to_delete_3]:
-		if is_instance_valid(node):
-			node.queue_free()
+	if is_instance_valid(node_to_delete):
+		node_to_delete.queue_free()
 
 	if is_instance_valid(node_to_enable):
 		node_to_enable.visible = true

@@ -3,17 +3,16 @@ extends Node
 @export var player: CharacterBody3D
 @export var world_env: WorldEnvironment
 
-# Узел, который нужно удалить
+@export var audio_player: Node
+
 @export var node_to_delete: Node
 
 @export var node_to_show: Node3D
-
 
 @export var min_x: float = 37.0
 @export var max_y: float = -16.9
 @export var target_yaw: float = -89.8   
 @export var angle_tolerance: float = 25.0 
-
 
 @export var force_trigger_y: float = -21.0
 
@@ -39,7 +38,6 @@ func _physics_process(_delta: float) -> void:
 		_activate_and_destroy()
 		return
 
-	
 	if pos.x > min_x and pos.y <= max_y:
 		var head := player.get_node_or_null("Head")
 		var current_yaw: float = head.global_rotation_degrees.y if head else player.global_rotation_degrees.y
@@ -56,9 +54,19 @@ func _activate_and_destroy() -> void:
 	if is_instance_valid(node_to_show):
 		node_to_show.global_position = original_position
 
-	if world_env and world_env.environment:
+	var has_fog := is_instance_valid(world_env) and world_env.environment != null
+	var has_audio := is_instance_valid(audio_player) and "volume_db" in audio_player
+
+	if has_fog or has_audio:
 		var tween := create_tween()
-		tween.tween_property(world_env.environment, "fog_density", 0.0, fade_duration)
+		
+		if has_fog:
+			tween.tween_property(world_env.environment, "fog_density", 0.0, fade_duration)
+			
+		if has_audio:
+			tween.parallel().tween_property(audio_player, "volume_db", -80.0, fade_duration)
+			tween.finished.connect(audio_player.stop)
+			
 		tween.finished.connect(queue_free)
 	else:
 		queue_free()

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://pbxrj7uqy0an"]
 
+[ext_resource type="AudioStream" uid="uid://d4m8ejcjbagxk" path="res://sounds/buzz.wav" id="1_54gqf"]
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_yf5fn"]
 top_radius = 0.1
 bottom_radius = 0.1
@@ -29,3 +31,10 @@ light_color = Color(0.72162646, 0.78197813, 0.9492312, 1)
 shadow_enabled = true
 omni_range = 35.098
 omni_attenuation = 1.889
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1849499598]
+stream = ExtResource("1_54gqf")
+volume_db = -7.7
+autoplay = true
+max_distance = 21.91
+panning_strength = 1.02

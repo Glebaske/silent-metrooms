@@ -9,8 +9,11 @@
 [ext_resource type="Script" uid="uid://bsavywaa5q6yn" path="res://scenes/тригер_2.gd" id="6_2r41h"]
 [ext_resource type="Texture2D" uid="uid://2pdlir88ybu6" path="res://textures/whoIsHe.png" id="6_olg7q"]
 [ext_resource type="Texture2D" uid="uid://cfpdtnanh17qa" path="res://textures/sprite3.png" id="7_t1rx8"]
+[ext_resource type="AudioStream" uid="uid://3hdnsh0qboxg" path="res://sounds/watuh.wav" id="8_fpun6"]
 [ext_resource type="Script" uid="uid://dyq1f4xokhc48" path="res://scenes/тригер_3.gd" id="10_8iemx"]
 [ext_resource type="Script" uid="uid://iws7kcofexlh" path="res://scenes/тригер_4.gd" id="11_t1rx8"]
+[ext_resource type="Script" uid="uid://d0av723w7135o" path="res://scenes/тригер_5.gd" id="12_wc255"]
+[ext_resource type="AudioStream" uid="uid://dpwy74f86p674" path="res://sounds/metel.wav" id="14_arp2o"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 ambient_light_source = 2
@@ -94,9 +97,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0096841, 1, -0.8614409)
 environment = SubResource("Environment_g4v7s")
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1044944940 node_paths=PackedStringArray("player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.401398, 1.2632022, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.82886, 1.2632022, 0)
 script = ExtResource("5_ppgk2")
 player = NodePath("../Player")
+max_distance = 40.0
 
 [node name="2" type="Node3D" parent="." unique_id=525914846]
 
@@ -193,6 +197,13 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(71, 0, 0)
 
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="2" unique_id=68266680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.59176, -24.429756, -21.109486)
+stream = ExtResource("8_fpun6")
+volume_db = 26.952
+autoplay = true
+max_distance = 21.91
+
 [node name="1" type="Node3D" parent="." unique_id=1875120550]
 
 [node name="Sprite3D" type="Sprite3D" parent="1" unique_id=1058378590]
@@ -261,10 +272,11 @@ draw_pass_1 = SubResource("QuadMesh_d0u6y")
 transform = Transform3D(-0.7835357, 0.4761426, -0.3991993, -0.16216964, 0.4634957, 0.8711331, 0.59981066, 0.7473019, -0.2859496, -0.08598423, 9.170734, 0)
 shadow_enabled = true
 
-[node name="тригер2" type="Node3D" parent="." unique_id=1595153457 node_paths=PackedStringArray("player", "world_env", "node_to_delete", "node_to_show")]
+[node name="тригер2" type="Node3D" parent="." unique_id=1595153457 node_paths=PackedStringArray("player", "world_env", "audio_player", "node_to_delete", "node_to_show")]
 script = ExtResource("6_2r41h")
 player = NodePath("../Player")
 world_env = NodePath("../WorldEnvironment")
+audio_player = NodePath("../AudioStreamPlayer3D")
 node_to_delete = NodePath("../1")
 node_to_show = NodePath("../2/GridMap")
 angle_tolerance = 5.0
@@ -276,13 +288,24 @@ player = NodePath("../Player")
 node_to_enable_1 = NodePath("../2/whoishe")
 node_to_enable_2 = NodePath("../2/obernis")
 
-[node name="тригер4" type="Node3D" parent="." unique_id=692208482 node_paths=PackedStringArray("player", "condition_visible_node", "node_to_delete_1", "node_to_delete_2", "node_to_delete_3", "node_to_enable")]
+[node name="тригер5" type="Node3D" parent="." unique_id=1303643360 node_paths=PackedStringArray("player", "condition_visible_node")]
+script = ExtResource("12_wc255")
+player = NodePath("../Player")
+condition_visible_node = NodePath("../2/arrow")
+
+[node name="тригер4" type="Node3D" parent="." unique_id=692208482 node_paths=PackedStringArray("player", "condition_visible_node", "node_to_delete", "node_to_enable")]
 script = ExtResource("11_t1rx8")
 player = NodePath("../Player")
 condition_visible_node = NodePath("../2/obernis")
-node_to_delete_1 = NodePath("../2/GridMap3")
-node_to_delete_2 = NodePath("../2/whoishe")
-node_to_delete_3 = NodePath("../2/obernis")
+node_to_delete = NodePath("../2/GridMap3")
 node_to_enable = NodePath("../2/arrow")
 target_yaw = 0.0
 angle_tolerance = 12.0
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1441311580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.204493, 0)
+stream = ExtResource("14_arp2o")
+volume_db = 7.7
+autoplay = true
+max_distance = 2321.8
+panning_strength = 0.0
