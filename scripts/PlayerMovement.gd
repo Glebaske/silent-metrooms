@@ -84,7 +84,8 @@ func _physics_process(delta: float) -> void:
 	var velocity_clamped = clamp(velocity.length(), 0.5, SPRINT_SPEED * 2)
 	var target_fov = BASE_FOV + FOV_CHANGE * velocity_clamped
 	camera.fov = lerp(camera.fov, target_fov, delta * 8.0)
-	
+	print(head.global_rotation)
+	print(global_position)
 	move_and_slide()
 
 func _headbob(time) -> Vector3:
