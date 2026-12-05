@@ -1,4 +1,8 @@
 extends CharacterBody3D
+const DASH_REGAIN_WAV = preload("res://sounds/sfx/dash_regain.wav")
+const DASH_UNAVAILABLE_WAV = preload("res://sounds/sfx/dash_unavailable.wav")
+const LAND_1_WAV = preload("res://sounds/sfx/land_1.wav")
+const LAND_2_WAV = preload("res://sounds/sfx/land_2.wav")
 
 var speed
 const WALK_SPEED = 5.0
@@ -14,11 +18,19 @@ const BASE_FOV = 80.0
 const FOV_CHANGE = 2.5
 const GRAVITY = 25
 var t_bob = 0.0
+var is_dash_ready = true
+var is_airborn = false
 
 @onready var head = $Head
 @onready var camera = $Head/Camera3D
 @onready var arm_left_raycast = $Head/RayCastLeft
 @onready var arm_right_raycast = $Head/RayCastRight
+
+@onready var dash_sfx = $dash_sfx
+@onready var misc_dash_sfx = $misc_dash_sfx
+@onready var left_foot = $left_foot
+@onready var right_foot = $right_foot
+
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -46,26 +58,48 @@ func _physics_process(delta: float) -> void:
 	else:
 		speed = WALK_SPEED
 
-	if Input.is_action_just_pressed("dash_fwds"):
-		velocity.x = (-camera.global_transform.basis.z.normalized()).x * dash_strength
-		velocity.z = (-camera.global_transform.basis.z.normalized()).z * dash_strength
-		velocity.y = (-camera.global_transform.basis.z.normalized()).y * dash_strength / 3
-	if Input.is_action_just_pressed("dash_back"):
-		velocity.x = (camera.global_transform.basis.z.normalized()).x * dash_strength / 2
-		velocity.z = (camera.global_transform.basis.z.normalized()).z * dash_strength / 2
-		velocity.y = (camera.global_transform.basis.z.normalized()).y * dash_strength / 6
+	#if Input.is_action_just_pressed("dash_back"):
+		#velocity.x = (camera.global_transform.basis.z.normalized()).x * dash_strength / 2
+		#velocity.z = (camera.global_transform.basis.z.normalized()).z * dash_strength / 2
+		#velocity.y = (camera.global_transform.basis.z.normalized()).y * dash_strength / 6
 
 	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	var direction = (head.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if is_on_floor():
+		if is_airborn:
+			is_airborn = false
+			left_foot.play()
+			var random_delay = randf_range(0.08, 0.04)
+			await get_tree().create_timer(random_delay).timeout
+			right_foot.play()
+			
+
+		if not is_dash_ready:
+			misc_dash_sfx.stream = DASH_REGAIN_WAV
+			misc_dash_sfx.play()
+			is_dash_ready = true
+
 		if direction:
 			velocity.x = lerp(velocity.x, direction.x * speed, delta * 12.0) # множитель дельты здесь ускорение
 			velocity.z = lerp(velocity.z, direction.z * speed, delta * 12.0) # ходьбы персонажа, я настроил, не тыкать
 		else:
-			velocity.x = lerp(velocity.x, direction.x * speed, delta * 10.0)  # множитель дельты тут остановка
-			velocity.z = lerp(velocity.z, direction.z * speed, delta * 10.0)  # на земле, я помог, не тыкать
+			velocity.x = lerp(velocity.x, direction.x * speed, delta * 10.0) # множитель дельты тут остановка
+			velocity.z = lerp(velocity.z, direction.z * speed, delta * 10.0) # на земле, я помог, не тыкать
 	else:
+		is_airborn = true
 		if arm_left_raycast.is_colliding() || arm_right_raycast.is_colliding():
+
+			if Input.is_action_just_pressed("dash_fwds"):
+				if (is_dash_ready):
+					dash_sfx.play()
+					velocity.x = (-camera.global_transform.basis.z.normalized()).x * dash_strength
+					velocity.z = (-camera.global_transform.basis.z.normalized()).z * dash_strength
+					velocity.y = (-camera.global_transform.basis.z.normalized()).y * dash_strength / 3
+					is_dash_ready = false
+				else:
+					misc_dash_sfx.stream = DASH_UNAVAILABLE_WAV
+					misc_dash_sfx.play()
+
 			velocity.x = lerp(velocity.x, direction.x * speed * 2.75, delta * 1.0)   # множитель дельты здесь ускорение
 			velocity.z = lerp(velocity.z, direction.z * speed * 2.75, delta * 1.0)   # воллрайда, я профессионал, не тыкать
 			if velocity.y > 0:

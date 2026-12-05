@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://mv32nrhmjjfn"]
 
 [ext_resource type="Script" uid="uid://vcwhvwuymxja" path="res://scripts/PlayerMovement.gd" id="1_ulp21"]
+[ext_resource type="AudioStream" uid="uid://dlrvfy8uroxct" path="res://sounds/sfx/land_1.wav" id="2_3li8b"]
+[ext_resource type="AudioStream" uid="uid://c5qgeo0m8rq6t" path="res://sounds/sfx/dash.wav" id="2_mdl7e"]
+[ext_resource type="AudioStream" uid="uid://b2hpoiblrpdb4" path="res://sounds/sfx/land_2.wav" id="3_mdl7e"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_1vvdc"]
 
@@ -51,7 +54,19 @@ target_position = Vector3(-1, -0.3, 0)
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1125896841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+visible = false
 amount = 3000
 lifetime = 4.0
 process_material = SubResource("ParticleProcessMaterial_p0vlq")
 draw_pass_1 = SubResource("BoxMesh_v6fml")
+
+[node name="dash_sfx" type="AudioStreamPlayer" parent="." unique_id=1799726467]
+stream = ExtResource("2_mdl7e")
+
+[node name="misc_dash_sfx" type="AudioStreamPlayer" parent="." unique_id=467997749]
+
+[node name="left_foot" type="AudioStreamPlayer" parent="." unique_id=486149380]
+stream = ExtResource("2_3li8b")
+
+[node name="right_foot" type="AudioStreamPlayer" parent="." unique_id=300697517]
+stream = ExtResource("3_mdl7e")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6sfcpydgqo6f"]
 
-[ext_resource type="PackedScene" uid="uid://drjvufafnfedj" path="res://interlude.tscn" id="2_5vfu2"]
+[ext_resource type="PackedScene" uid="uid://td4bhe7mgsig" path="res://scenes/testing_floor.tscn" id="1_jaqjn"]
 [ext_resource type="PackedScene" uid="uid://mv32nrhmjjfn" path="res://scenes/Player.tscn" id="2_fmwsx"]
 
 [node name="World" type="Node3D" unique_id=1825340209]
@@ -12,4 +12,4 @@ shadow_enabled = true
 [node name="Player" parent="." unique_id=377812929 instance=ExtResource("2_fmwsx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3748875, -0.50000024, -1.6851616)
 
-[node name="StaticBody3D" parent="." unique_id=1201027939 instance=ExtResource("2_5vfu2")]
+[node name="Floor" parent="." unique_id=1904406385 instance=ExtResource("1_jaqjn")]
