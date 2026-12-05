@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://drjvufafnfedj"]
+
+[ext_resource type="Texture2D" uid="uid://btqqlkrhofheg" path="res://textures/tiles/checker_512x512/checker_blue_512x512.png" id="1_1ekfk"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vt7ep"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_1ekfk"]
+sky_material = SubResource("ProceduralSkyMaterial_vt7ep")
+
+[sub_resource type="Environment" id="Environment_iy0q0"]
+background_mode = 2
+sky = SubResource("Sky_1ekfk")
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.655
+volumetric_fog_albedo = Color(0.09944389, 0.120395936, 0.20386589, 1)
+volumetric_fog_emission = Color(0.6747349, 0.6747349, 0.6747346, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qu4a1"]
+albedo_texture = ExtResource("1_1ekfk")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_1vvdc"]
+material = SubResource("StandardMaterial3D_qu4a1")
+size = Vector3(231, 1, 264)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xqlgh"]
+size = Vector3(231, 1, 264)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xqlgh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5m76t"]
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=1201027939]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1973513960]
+environment = SubResource("Environment_iy0q0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=608357646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("BoxMesh_1vvdc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=601619149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_xqlgh")
+
+[node name="subw_entrce" type="StaticBody3D" parent="." unique_id=893315296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.630391, 0, -23.552067)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="subw_entrce" unique_id=2089872493]
+mesh = SubResource("BoxMesh_xqlgh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="subw_entrce" unique_id=1018892422]
+shape = SubResource("BoxShape3D_5m76t")

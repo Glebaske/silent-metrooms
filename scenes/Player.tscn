@@ -6,6 +6,25 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1vvdc"]
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_p0vlq"]
+emission_shape_offset = Vector3(0, 40, -40)
+emission_shape = 3
+emission_box_extents = Vector3(20, 1, 20)
+direction = Vector3(1, -1, 0)
+gravity = Vector3(0, -76.455, 81.885)
+turbulence_enabled = true
+turbulence_noise_strength = 20.0
+turbulence_noise_scale = 1.429
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.085
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p0vlq"]
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_v6fml"]
+material = SubResource("StandardMaterial3D_p0vlq")
+size = Vector3(0.15, 0.15, 0.15)
+
 [node name="Player" type="CharacterBody3D" unique_id=377812929]
 script = ExtResource("1_ulp21")
 
@@ -29,3 +48,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5464276, -0.3)
 target_position = Vector3(-1, -0.3, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=2053744673]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1125896841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+amount = 3000
+lifetime = 4.0
+process_material = SubResource("ParticleProcessMaterial_p0vlq")
+draw_pass_1 = SubResource("BoxMesh_v6fml")
