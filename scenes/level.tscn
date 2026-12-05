@@ -5,19 +5,24 @@
 [ext_resource type="Texture2D" uid="uid://nafqhejomwow" path="res://textures/sprite1.png" id="3_w8frs"]
 [ext_resource type="PackedScene" uid="uid://pbxrj7uqy0an" path="res://scenes/лампа.tscn" id="4_mx8sn"]
 [ext_resource type="Texture2D" uid="uid://b1quepfjyjud6" path="res://textures/sprite2.png" id="5_klq6b"]
-[ext_resource type="Script" uid="uid://s712edqty6ic" path="res://scenes/teleport.gd" id="5_ppgk2"]
-[ext_resource type="Script" uid="uid://bsavywaa5q6yn" path="res://scenes/тригер_2.gd" id="6_2r41h"]
+[ext_resource type="Script" uid="uid://s712edqty6ic" path="res://scripts/teleport.gd" id="5_ppgk2"]
+[ext_resource type="Script" uid="uid://bsavywaa5q6yn" path="res://scripts/тригер_2.gd" id="6_2r41h"]
 [ext_resource type="Texture2D" uid="uid://2pdlir88ybu6" path="res://textures/whoIsHe.png" id="6_olg7q"]
 [ext_resource type="Texture2D" uid="uid://cfpdtnanh17qa" path="res://textures/sprite3.png" id="7_t1rx8"]
 [ext_resource type="AudioStream" uid="uid://3hdnsh0qboxg" path="res://sounds/watuh.wav" id="8_fpun6"]
-[ext_resource type="Script" uid="uid://dyq1f4xokhc48" path="res://scenes/тригер_3.gd" id="10_8iemx"]
-[ext_resource type="Script" uid="uid://iws7kcofexlh" path="res://scenes/тригер_4.gd" id="11_t1rx8"]
-[ext_resource type="Script" uid="uid://d0av723w7135o" path="res://scenes/тригер_5.gd" id="12_wc255"]
+[ext_resource type="Script" uid="uid://dyq1f4xokhc48" path="res://scripts/тригер_3.gd" id="10_8iemx"]
+[ext_resource type="Script" uid="uid://iws7kcofexlh" path="res://scripts/тригер_4.gd" id="11_t1rx8"]
+[ext_resource type="Script" uid="uid://d0av723w7135o" path="res://scripts/тригер_5.gd" id="12_wc255"]
 [ext_resource type="AudioStream" uid="uid://dpwy74f86p674" path="res://sounds/metel.wav" id="14_arp2o"]
+[ext_resource type="Shader" uid="uid://dlh4bvfcr18fh" path="res://level.gdshader" id="15_wc255"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 ambient_light_source = 2
 ambient_light_energy = 0.22
+tonemap_mode = 1
+glow_enabled = true
+glow_intensity = 0.83
+glow_bloom = 0.2
 fog_enabled = true
 fog_density = 0.18
 fog_depth_curve = 2.0000057
@@ -79,6 +84,7 @@ metadata/_snap_count = 14
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fcnqv"]
 transparency = 1
+shading_mode = 0
 albedo_texture = SubResource("GradientTexture2D_7numd")
 billboard_mode = 3
 particles_anim_h_frames = 1
@@ -87,6 +93,12 @@ particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_d0u6y"]
 material = SubResource("StandardMaterial3D_fcnqv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("15_wc255")
+shader_parameter/color_depth = 55.7350022674125
+shader_parameter/dither_strength = 0.0
+shader_parameter/composite_blur = 0.6
 
 [node name="Level" type="Node3D" unique_id=380208255]
 
@@ -309,3 +321,14 @@ volume_db = 7.7
 autoplay = true
 max_distance = 2321.8
 panning_strength = 0.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1646433295]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1888555989]
+material = SubResource("ShaderMaterial_g4v7s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

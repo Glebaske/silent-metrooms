@@ -28,11 +28,24 @@ shading_mode = 0
 material = SubResource("StandardMaterial3D_p0vlq")
 size = Vector3(0.15, 0.15, 0.15)
 
+[sub_resource type="Gradient" id="Gradient_mdl7e"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g4v7s"]
+gradient = SubResource("Gradient_mdl7e")
+width = 25
+height = 25
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
 [node name="Player" type="CharacterBody3D" unique_id=377812929]
 script = ExtResource("1_ulp21")
 
 [node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=1046126275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
 mesh = SubResource("CapsuleMesh_1vvdc")
 
 [node name="PlayerCollision" type="CollisionShape3D" parent="." unique_id=1836164811]
@@ -70,3 +83,9 @@ stream = ExtResource("2_3li8b")
 
 [node name="right_foot" type="AudioStreamPlayer" parent="." unique_id=300697517]
 stream = ExtResource("3_mdl7e")
+
+[node name="Decal" type="Decal" parent="." unique_id=1607420305]
+size = Vector3(3, 6.531, 3)
+texture_albedo = SubResource("GradientTexture2D_g4v7s")
+upper_fade = 5.513754
+lower_fade = 1.1196404
