@@ -96,9 +96,9 @@ material = SubResource("StandardMaterial3D_fcnqv")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
 shader = ExtResource("15_wc255")
-shader_parameter/color_depth = 55.7350022674125
-shader_parameter/dither_strength = 0.0
-shader_parameter/composite_blur = 0.6
+shader_parameter/color_depth = 8.0
+shader_parameter/dither_strength = 0.7550000358625
+shader_parameter/composite_blur = 1.4650000695875
 
 [node name="Level" type="Node3D" unique_id=380208255]
 
