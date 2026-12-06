@@ -44,8 +44,10 @@ mesh = SubResource("PrismMesh_o2tjn")
 [node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1890215779]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.362046, 0.13948254, -1.2207255)
 light_color = Color(1, 0.6046315, 0.5010964, 1)
+light_energy = 5.022
 distance_fade_enabled = true
-omni_range = 35.098
+distance_fade_begin = 17.11
+omni_range = 18.743
 omni_attenuation = 1.889
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="OmniLight3D2" unique_id=456945987]
