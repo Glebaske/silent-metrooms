@@ -21,6 +21,7 @@ const GRAVITY = 25
 var t_bob = 0.0
 var is_dash_ready = true
 var is_airborn = false
+var wall_detach_timer: float = 0.0
 
 @onready var head = $Head
 @onready var camera = $Head/Camera3D
@@ -41,7 +42,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		head.rotate_y(-event.relative.x * mouse_sensitivity)
 		camera.rotate_x(-event.relative.y * mouse_sensitivity)
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-90), deg_to_rad(100))
-		
+
 	if event.is_action_pressed("toggle_mouse_capture"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -51,10 +52,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			mouse_sensitivity = mouse_sensitivity_setting
 
 func _physics_process(delta: float) -> void:
+	if wall_detach_timer > 0.0:
+		wall_detach_timer -= delta
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-	print(head.global_rotation_degrees)
-	print(global_position)
+
 	if Input.is_action_pressed("sprint"):
 		speed = SPRINT_SPEED
 	else:
@@ -74,7 +76,6 @@ func _physics_process(delta: float) -> void:
 			var random_delay = randf_range(0.08, 0.04)
 			await get_tree().create_timer(random_delay).timeout
 			right_foot.play()
-			
 
 		if not is_dash_ready:
 			misc_dash_sfx.stream = DASH_REGAIN_WAV
@@ -89,61 +90,65 @@ func _physics_process(delta: float) -> void:
 			velocity.z = lerp(velocity.z, direction.z * speed, delta * 10.0) # на земле, я помог, не тыкать
 	else:
 		is_airborn = true
-		if Input.is_action_just_pressed("dash_fwds"):
-			if is_dash_ready:
-				dash_sfx.play()
-				
-				# 1. Get the perpendicular direction pushing away from the wall
-				var wall_normal = Vector3.ZERO
-				if arm_left_raycast.is_colliding():
-					wall_normal = arm_left_raycast.get_collision_normal()
-				elif arm_right_raycast.is_colliding():
-					wall_normal = arm_right_raycast.get_collision_normal()
-				wall_normal.y = 0.0
-				wall_normal = wall_normal.normalized()
-				
-				# 2. Get the player's current horizontal movement direction
-				var move_dir = Vector3(velocity.x, 0.0, velocity.z)
-				
-				# Fallback to facing direction if the player is standing still
-				if move_dir.length_squared() < 0.01:
-					move_dir = -global_transform.basis.z
-					move_dir.y = 0.0
-				move_dir = move_dir.normalized()
-				
-				# 3. Combine and normalize to get the exact halfway (45-degree) vector
-				var dash_dir = (wall_normal + move_dir).normalized()
-				
-				# 4. Apply dash velocity
-				velocity.x = dash_dir.x * dash_strength
-				velocity.z = dash_dir.z * dash_strength
-				velocity.y = max(velocity.y, 0.0) + wall_dash_jump_force
-				
-				is_dash_ready = false
-			else:
-				misc_dash_sfx.stream = DASH_UNAVAILABLE_WAV
-				misc_dash_sfx.play()
+		if (arm_left_raycast.is_colliding() || arm_right_raycast.is_colliding()) and wall_detach_timer <= 0.0:
+			if Input.is_action_just_pressed("dash_fwds"):
+				if is_dash_ready:
+					dash_sfx.play()
 
+					# 1. Get the perpendicular direction pushing away from the wall
+					var wall_normal = Vector3.ZERO
+					if arm_left_raycast.is_colliding():
+						wall_normal = arm_left_raycast.get_collision_normal()
+					elif arm_right_raycast.is_colliding():
+						wall_normal = arm_right_raycast.get_collision_normal()
+					wall_normal.y = 0.0
+					wall_normal = wall_normal.normalized()
 
-			velocity.x = lerp(velocity.x, direction.x * speed * 2.75, delta * 1.0)   # множитель дельты здесь ускорение
-			velocity.z = lerp(velocity.z, direction.z * speed * 2.75, delta * 1.0)   # воллрайда, я профессионал, не тыкать
-			if velocity.y > 0:
-				velocity.y = move_toward(velocity.y, -direction.y * speed, delta * 7) # инерция воллрана вверх
-			else:
-				velocity.y = move_toward(velocity.y, direction.y * speed, delta * 2.5) # инерция воллрана вниз
+					# 2. Get the player's current horizontal movement direction
+					var move_dir = Vector3(velocity.x, 0.0, velocity.z)
+
+					# Fallback to facing direction if the player is standing still
+					if move_dir.length_squared() < 0.01:
+						move_dir = -head.global_transform.basis.z
+						move_dir.y = 0.0
+					move_dir = move_dir.normalized()
+
+					# 3. Combine and normalize to get the exact halfway (45-degree) vector
+					var dash_dir = (wall_normal + move_dir).normalized()
+
+					# 4. Apply dash velocity
+					velocity.x = dash_dir.x * dash_strength
+					velocity.z = dash_dir.z * dash_strength
+					velocity.y = max(velocity.y, 0.0) + wall_dash_jump_force
+
+					is_dash_ready = false
+					wall_detach_timer = 0.25
+				else:
+					misc_dash_sfx.stream = DASH_UNAVAILABLE_WAV
+					misc_dash_sfx.play()
+
+			# Wall-run physics (now properly runs continuously while touching a wall)
+			if wall_detach_timer <= 0.0:
+				velocity.x = lerp(velocity.x, direction.x * speed * 2.75, delta * 1.0)
+				velocity.z = lerp(velocity.z, direction.z * speed * 2.75, delta * 1.0)
+				if velocity.y > 0:
+					velocity.y = move_toward(velocity.y, -direction.y * speed, delta * 7)
+				else:
+					velocity.y = move_toward(velocity.y, direction.y * speed, delta * 2.5)
 		else:
-			velocity.x = lerp(velocity.x, direction.x * speed, delta * 2.5)      # множитель дельты тут остановка в
-			velocity.z = lerp(velocity.z, direction.z * speed, delta * 2.5)      # прыжке, не менять, я предприниматель
+			velocity.x = lerp(velocity.x, direction.x * speed, delta * 2.5)
+			velocity.z = lerp(velocity.z, direction.z * speed, delta * 2.5)
 			velocity.y -= GRAVITY * delta
-	
+
 	# покачивание
-	t_bob += delta * velocity.length() * float(is_on_floor() || arm_left_raycast.is_colliding() || arm_right_raycast.is_colliding())
+	var on_wall = (arm_left_raycast.is_colliding() or arm_right_raycast.is_colliding()) and wall_detach_timer <= 0.0
+	t_bob += delta * velocity.length() * float(is_on_floor() or on_wall)
 	camera.transform.origin = _headbob(t_bob)
-	
+
 	var velocity_clamped = clamp(velocity.length(), 0.5, SPRINT_SPEED * 2)
 	var target_fov = BASE_FOV + FOV_CHANGE * velocity_clamped
 	camera.fov = lerp(camera.fov, target_fov, delta * 8.0)
-	
+
 	move_and_slide()
 
 func _headbob(time) -> Vector3:

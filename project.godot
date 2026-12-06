@@ -92,3 +92,5 @@ dash_back={
 
 rendering_device/d3d12/max_resource_descriptors=131072
 textures/canvas_textures/default_texture_filter=0
+rendering_device/driver.windows="d3d12"
+rendering_device/fallback_to_vulkan=false
