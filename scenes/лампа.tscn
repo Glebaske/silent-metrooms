@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://pbxrj7uqy0an"]
 
+[ext_resource type="AudioStream" uid="uid://d4m8ejcjbagxk" path="res://sounds/buzz.wav" id="1_54gqf"]
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_bijy6"]
 top_radius = 0.1
 bottom_radius = 0.1
@@ -22,6 +24,14 @@ surface_material_override/0 = SubResource("StandardMaterial3D_54gqf")
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1199842587]
 transform = Transform3D(0.18727258, 0.30611902, -5.7333203e-08, -0.18727258, 0.30611902, -5.7333203e-08, 0, 1.2901952e-08, 2.7206402, 0, 0, 0)
 mesh = SubResource("PrismMesh_fc57o")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1478408459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.362046, 0, 0)
+stream = ExtResource("1_54gqf")
+volume_db = -7.7
+autoplay = true
+max_distance = 21.91
+panning_strength = 1.02
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1135633073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.362046, 0, 0)

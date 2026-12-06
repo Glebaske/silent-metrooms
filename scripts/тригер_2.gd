@@ -48,6 +48,25 @@ func _physics_process(_delta: float) -> void:
 			_activate_and_destroy()
 
 func _activate_and_destroy() -> void:
+	# Находим и полностью удаляем звуки шагов внутри игрока (где бы они ни лежали)
+	if is_instance_valid(player):
+		# Создаём заглушённую аудиошину, чтобы скрипт игрока не мог перебить громкость
+		var mute_bus_idx := AudioServer.get_bus_index("MutedFootsteps")
+		if mute_bus_idx == -1:
+			AudioServer.add_bus()
+			mute_bus_idx = AudioServer.bus_count - 1
+			AudioServer.set_bus_name(mute_bus_idx, "MutedFootsteps")
+			AudioServer.set_bus_mute(mute_bus_idx, true)
+
+		for sfx_name in ["left_foot", "right_foot"]:
+			var sfx := player.find_child(sfx_name, true, false)
+			if is_instance_valid(sfx):
+				if sfx.has_method("stop"):
+					sfx.stop()
+				if "bus" in sfx:
+					sfx.bus = &"MutedFootsteps"
+
+
 	if is_instance_valid(node_to_delete):
 		node_to_delete.queue_free()
 

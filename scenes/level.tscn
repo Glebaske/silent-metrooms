@@ -458,7 +458,7 @@ billboard = 1
 texture = ExtResource("15_wu01b")
 
 [node name="Player" parent="." unique_id=377812929 instance=ExtResource("2_w8frs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.572733, 1, -8.243322)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.303503, 1, -3.229641)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=860293239]
 environment = SubResource("Environment_g4v7s")
@@ -853,8 +853,13 @@ world_env = NodePath("../../WorldEnvironment")
 audio_player = NodePath("../../AudioStreamPlayer3D")
 node_to_delete = NodePath("../../1")
 node_to_show = NodePath("../../2/GridMap")
+min_x = null
+max_y = null
+target_yaw = null
 angle_tolerance = 5.0
-fade_duration = 5.0
+force_trigger_y = null
+fade_duration = null
+hide_offset_y = null
 
 [node name="тригер3" type="Node3D" parent="Тригеры" unique_id=1062580994 node_paths=PackedStringArray("player", "node_to_enable_1", "node_to_enable_2")]
 script = ExtResource("10_8iemx")
