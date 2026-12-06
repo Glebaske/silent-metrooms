@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="silent-metrooms"
-run/main_scene="uid://ckcsv5cep3cwq"
+run/main_scene="uid://bmunkvbx5b7vd"
 config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/stretch_mode=0
+boot_splash/image="uid://bsgu8n1g5qmoe"
 config/icon="res://icon.svg"
+boot_splash/minimum_display_time=4000
 
 [display]
 
@@ -86,5 +90,5 @@ dash_back={
 
 [rendering]
 
+rendering_device/d3d12/max_resource_descriptors=131072
 textures/canvas_textures/default_texture_filter=0
-rendering_device/driver.windows="d3d12"

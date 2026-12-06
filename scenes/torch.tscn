@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://c0m87hsyj308g"]
+
+[ext_resource type="AudioStream" uid="uid://d4m8ejcjbagxk" path="res://sounds/buzz.wav" id="1_d4v33"]
+[ext_resource type="AudioStream" uid="uid://clt7dgger0ijc" path="res://sounds/fire.wav" id="2_my26j"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_o2tjn"]
+left_to_right = 0.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r3k50"]
+emission_shape_scale = Vector3(0.245, 0.395, 0.42)
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+initial_velocity_max = 0.099999994
+gravity = Vector3(0, 0.2, 0)
+
+[sub_resource type="Gradient" id="Gradient_ndh0a"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ktql7"]
+gradient = SubResource("Gradient_ndh0a")
+width = 3
+height = 3
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
+transparency = 1
+albedo_texture = SubResource("GradientTexture2D_ktql7")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_gybtl"]
+material = SubResource("StandardMaterial3D_57qmd")
+size = Vector2(0.025, 0.095)
+
+[node name="факел" type="Node3D" unique_id=638305854]
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1788247416]
+transform = Transform3D(0.025240745, 0.114590384, -3.5127464e-08, -0.025240745, 0.114590384, -3.5127464e-08, 0, 4.829624e-09, 1.6669083, 0.024278045, 0.008322895, -0.15317068)
+mesh = SubResource("PrismMesh_o2tjn")
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1890215779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.362046, 0.13948254, -1.2207255)
+light_color = Color(0.80527735, 0.210107, 0, 1)
+shadow_enabled = true
+omni_range = 35.098
+omni_attenuation = 1.889
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="OmniLight3D2" unique_id=456945987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08911425, -0.06911771, 0.21327233)
+speed_scale = 1.8900000000000001
+process_material = SubResource("ParticleProcessMaterial_r3k50")
+draw_pass_1 = SubResource("QuadMesh_gybtl")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1849499598]
+stream = ExtResource("1_d4v33")
+volume_db = -7.7
+autoplay = true
+max_distance = 21.91
+panning_strength = 1.02
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="." unique_id=895399731]
+stream = ExtResource("2_my26j")
+volume_db = -7.7
+autoplay = true
+max_distance = 21.91
+panning_strength = 1.02

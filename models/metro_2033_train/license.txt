@@ -1,0 +1,11 @@
+Model Information:
+* title:	Metro 2033 Train
+* source:	https://sketchfab.com/3d-models/metro-2033-train-2d17466538fd46378c7f3c81bd05cb73
+* author:	Tulip (https://sketchfab.com/pedroribeiro.1104)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Metro 2033 Train" (https://sketchfab.com/3d-models/metro-2033-train-2d17466538fd46378c7f3c81bd05cb73) by Tulip (https://sketchfab.com/pedroribeiro.1104) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

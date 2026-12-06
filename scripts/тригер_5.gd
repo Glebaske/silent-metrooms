@@ -4,8 +4,9 @@ extends Node
 
 @export var condition_visible_node: Node3D
 
-@export var node_to_enable_1: Node3D
-@export var node_to_enable_2: Node3D
+# Две ноды, которые нужно выключить и скрыть при срабатывании
+@export var node_to_disable_1: Node3D
+@export var node_to_disable_2: Node3D
 
 @export var min_z: float = 53.64         
 @export var max_y: float = -25.9          
@@ -15,13 +16,13 @@ extends Node
 var player_head: Node3D
 
 func _ready() -> void:
-	_set_node_active(node_to_enable_1, false)
-	_set_node_active(node_to_enable_2, false)
+	# На старте убеждаемся, что обе ноды включены и видны
+	_set_node_active(node_to_disable_1, false)
+	_set_node_active(node_to_disable_2, false)
 
 	if is_instance_valid(player):
 		player_head = player.get_node_or_null("Head")
 
-	
 	set_physics_process(false)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
@@ -44,8 +45,9 @@ func _physics_process(_delta: float) -> void:
 			_activate_and_destroy()
 
 func _activate_and_destroy() -> void:
-	_set_node_active(node_to_enable_1, true)
-	_set_node_active(node_to_enable_2, true)
+	# При срабатывании выключаем и скрываем обе ноды
+	_set_node_active(node_to_disable_1, false)
+	_set_node_active(node_to_disable_2, false)
 
 	queue_free()
 
