@@ -3,6 +3,10 @@ const DASH_REGAIN_WAV = preload("res://sounds/sfx/dash_regain.wav")
 const DASH_UNAVAILABLE_WAV = preload("res://sounds/sfx/dash_unavailable.wav")
 const LAND_1_WAV = preload("res://sounds/sfx/land_1.wav")
 const LAND_2_WAV = preload("res://sounds/sfx/land_2.wav")
+const STEP_SNOW_1_MP3 = preload("res://sounds/sfx/step_snow_1.mp3")
+const STEP_SNOW_2_MP3 = preload("res://sounds/sfx/step_snow_2.mp3")
+const STEP_SNOW_3_MP3 = preload("res://sounds/sfx/step_snow_3.mp3")
+const SNOW_STEPS = [STEP_SNOW_1_MP3, STEP_SNOW_2_MP3, STEP_SNOW_3_MP3]
 
 var speed
 const WALK_SPEED = 5.0
@@ -22,6 +26,9 @@ var t_bob = 0.0
 var is_dash_ready = true
 var is_airborn = false
 var wall_detach_timer: float = 0.0
+var step_distance: float = 0.0
+var is_left_step: bool = true
+const STEP_INTERVAL: float = 2.2
 
 @onready var head = $Head
 @onready var camera = $Head/Camera3D
@@ -72,8 +79,10 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		if is_airborn:
 			is_airborn = false
+			left_foot.stream = LAND_1_WAV
+			right_foot.stream = LAND_2_WAV
 			left_foot.play()
-			var random_delay = randf_range(0.08, 0.04)
+			var random_delay = randf_range(0.04, 0.08)
 			await get_tree().create_timer(random_delay).timeout
 			right_foot.play()
 
@@ -88,6 +97,15 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = lerp(velocity.x, direction.x * speed, delta * 10.0) # множитель дельты тут остановка
 			velocity.z = lerp(velocity.z, direction.z * speed, delta * 10.0) # на земле, я помог, не тыкать
+			
+		var horizontal_speed = Vector2(velocity.x, velocity.z).length()
+		if horizontal_speed > 0.5:
+			step_distance += horizontal_speed * delta
+			if step_distance >= STEP_INTERVAL:
+				step_distance = 0.0
+				_play_footstep()
+		else:
+			step_distance = STEP_INTERVAL * 0.8 # Almost ready so the first step plays quickly when starting to walk
 	else:
 		is_airborn = true
 		if (arm_left_raycast.is_colliding() || arm_right_raycast.is_colliding()) and wall_detach_timer <= 0.0:
@@ -156,3 +174,11 @@ func _headbob(time) -> Vector3:
 	pos.y = sin(time * BOB_FREQ) * BOB_AMP
 	pos.x = cos(time * BOB_FREQ / 2) * BOB_AMP
 	return pos
+	
+func _play_footstep() -> void:
+	var active_foot = left_foot if is_left_step else right_foot
+	active_foot.stream = SNOW_STEPS.pick_random()
+	active_foot.volume_db = -10.0 # Softer for regular walking/sprinting steps
+	active_foot.pitch_scale = randf_range(0.92, 1.08)
+	active_foot.play()
+	is_left_step = !is_left_step
