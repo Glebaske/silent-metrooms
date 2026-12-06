@@ -77,6 +77,7 @@ draw_pass_1 = SubResource("BoxMesh_v6fml")
 stream = ExtResource("2_mdl7e")
 
 [node name="misc_dash_sfx" type="AudioStreamPlayer" parent="." unique_id=467997749]
+max_polyphony = 2
 
 [node name="left_foot" type="AudioStreamPlayer" parent="." unique_id=486149380]
 stream = ExtResource("2_3li8b")

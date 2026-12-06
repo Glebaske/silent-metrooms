@@ -9,7 +9,8 @@ const WALK_SPEED = 5.0
 const SPRINT_SPEED = 7.0
 const JUMP_VELOCITY = 7.5
 @export var mouse_sensitivity: float = 0.0025
-@export var dash_strength: float = 30.0
+@export var dash_strength: float = 20.0
+@export var wall_dash_jump_force: float = 0.7
 var mouse_sensitivity_setting: float = mouse_sensitivity
 const BOB_FREQ = 2.8 # частота покачивания камеры (настр. 2.8)
 const BOB_AMP = 0.07 # сила покачивания камеры    (настр. 0.07)
@@ -87,18 +88,41 @@ func _physics_process(delta: float) -> void:
 			velocity.z = lerp(velocity.z, direction.z * speed, delta * 10.0) # на земле, я помог, не тыкать
 	else:
 		is_airborn = true
-		if arm_left_raycast.is_colliding() || arm_right_raycast.is_colliding():
+		if Input.is_action_just_pressed("dash_fwds"):
+			if is_dash_ready:
+				dash_sfx.play()
+				
+				# 1. Get the perpendicular direction pushing away from the wall
+				var wall_normal = Vector3.ZERO
+				if arm_left_raycast.is_colliding():
+					wall_normal = arm_left_raycast.get_collision_normal()
+				elif arm_right_raycast.is_colliding():
+					wall_normal = arm_right_raycast.get_collision_normal()
+				wall_normal.y = 0.0
+				wall_normal = wall_normal.normalized()
+				
+				# 2. Get the player's current horizontal movement direction
+				var move_dir = Vector3(velocity.x, 0.0, velocity.z)
+				
+				# Fallback to facing direction if the player is standing still
+				if move_dir.length_squared() < 0.01:
+					move_dir = -global_transform.basis.z
+					move_dir.y = 0.0
+				move_dir = move_dir.normalized()
+				
+				# 3. Combine and normalize to get the exact halfway (45-degree) vector
+				var dash_dir = (wall_normal + move_dir).normalized()
+				
+				# 4. Apply dash velocity
+				velocity.x = dash_dir.x * dash_strength
+				velocity.z = dash_dir.z * dash_strength
+				velocity.y = max(velocity.y, 0.0) + wall_dash_jump_force
+				
+				is_dash_ready = false
+			else:
+				misc_dash_sfx.stream = DASH_UNAVAILABLE_WAV
+				misc_dash_sfx.play()
 
-			if Input.is_action_just_pressed("dash_fwds"):
-				if (is_dash_ready):
-					dash_sfx.play()
-					velocity.x = (-camera.global_transform.basis.z.normalized()).x * dash_strength
-					velocity.z = (-camera.global_transform.basis.z.normalized()).z * dash_strength
-					velocity.y = (-camera.global_transform.basis.z.normalized()).y * dash_strength / 3
-					is_dash_ready = false
-				else:
-					misc_dash_sfx.stream = DASH_UNAVAILABLE_WAV
-					misc_dash_sfx.play()
 
 			velocity.x = lerp(velocity.x, direction.x * speed * 2.75, delta * 1.0)   # множитель дельты здесь ускорение
 			velocity.z = lerp(velocity.z, direction.z * speed * 2.75, delta * 1.0)   # воллрайда, я профессионал, не тыкать
