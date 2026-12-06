@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://bmunkvbx5b7vd"]
+
+[ext_resource type="Script" uid="uid://baiuwu8vla52d" path="res://main_menu.gd" id="1_l6cm7"]
+[ext_resource type="FontFile" uid="uid://dil45seydo8v0" path="res://Hardpixel.OTF" id="2_ekxnf"]
+
+[sub_resource type="Shader" id="Shader_l6cm7"]
+code = "shader_type canvas_item;
+
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear;
+
+// Настройки VHS
+uniform float color_bleed : hint_range(0.0, 5.0) = 2.0;      // Разъезд красного/синего цветов (хроматическая аберрация)
+uniform float noise_intensity : hint_range(0.0, 0.3) = 0.08; // Зернистый шум видеоплёнки
+uniform float scanline_strength : hint_range(0.0, 0.5) = 0.15; // Полоски строчной развёртки
+uniform float wobble_strength : hint_range(0.0, 5.0) = 1.2;  // Лёгкое дрожание строк по горизонтали
+uniform float tape_crease : hint_range(0.0, 1.0) = 0.3;      // Бегущая полоса помех (трекинг)
+
+// Настройки палитры PS2
+uniform float color_depth : hint_range(8.0, 64.0) = 32.0;
+uniform float dither_strength : hint_range(0.0, 2.0) = 0.7;
+
+// Генератор случайного шума
+float hash(vec2 p) {
+	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+// Матрица дизеринга 4x4
+float bayer4x4(vec2 pos) {
+	int x = int(mod(pos.x, 4.0));
+	int y = int(mod(pos.y, 4.0));
+	int index = x + y * 4;
+	const float matrix[16] = float[16](
+		 0.0/16.0,  8.0/16.0,  2.0/16.0, 10.0/16.0,
+		12.0/16.0,  4.0/16.0, 14.0/16.0,  6.0/16.0,
+		 3.0/16.0, 11.0/16.0,  1.0/16.0,  9.0/16.0,
+		15.0/16.0,  7.0/16.0, 13.0/16.0,  5.0/16.0
+	);
+	return matrix[index] - 0.5;
+}
+
+void fragment() {
+	vec2 uv = SCREEN_UV;
+	vec2 px = SCREEN_PIXEL_SIZE;
+	float t = TIME;
+
+	// 1. Дрожание строк (VHS jitter)
+	float line_noise = hash(vec2(floor(uv.y / px.y), floor(t * 24.0))) - 0.5;
+	uv.x += line_noise * px.x * wobble_strength;
+
+	// 2. Бегущая полоса помех (трекинг плёнки)
+	float bar_pos = fract(t * 0.15);
+	float bar_dist = abs(uv.y - bar_pos);
+	if (bar_dist < 0.02) {
+		float wave = sin((uv.y - bar_pos) * 300.0 + t * 20.0);
+		uv.x += wave * px.x * 6.0 * tape_crease;
+	}
+
+	// 3. Размытие и сдвиг цветовых каналов (хроматическая аберрация VHS)
+	float r = texture(screen_texture, uv + vec2(px.x * color_bleed, 0.0)).r;
+	float g = texture(screen_texture, uv).g;
+	float b = texture(screen_texture, uv - vec2(px.x * color_bleed, 0.0)).b;
+	vec3 col = vec3(r, g, b);
+
+	// 4. ВХС-обесцвечивание и поднятие уровня чёрного (чёрный цвет становится тёмно-серым)
+	float luma = dot(col, vec3(0.299, 0.587, 0.114));
+	col = mix(vec3(luma), col, 0.85); // Слегка приглушаем насыщенность
+	col = col * 0.92 + vec3(0.03);    // Выцветший чёрный цвет магнитной ленты
+
+	// 5. Белый шум плёнки
+	float grain = (hash(uv * 1000.0 + fract(t * 60.0)) - 0.5) * noise_intensity;
+	col += vec3(grain);
+
+	// 6. Полоски строчной развёртки (Scanlines)
+	float scanline = sin(uv.y / px.y * 3.14159) * scanline_strength;
+	col -= vec3(scanline * 0.5);
+
+	// 7. Дизеринг и ограничение палитры
+	float dither = bayer4x4(FRAGCOORD.xy) * (dither_strength / color_depth);
+	col = floor((col + vec3(dither)) * color_depth + 0.5) / color_depth;
+
+	COLOR = vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ekxnf"]
+shader = SubResource("Shader_l6cm7")
+shader_parameter/color_bleed = 0.630000029925
+shader_parameter/noise_intensity = 0.094000004465
+shader_parameter/scanline_strength = 0.15
+shader_parameter/wobble_strength = 0.538000025555
+shader_parameter/tape_crease = 0.3
+shader_parameter/color_depth = 8.0
+shader_parameter/dither_strength = 0.7550000358625
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font = ExtResource("2_ekxnf")
+font_size = 44
+
+[node name="MainMenu" type="Control" unique_id=987079139]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=3961904]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=414732233]
+material = SubResource("ShaderMaterial_ekxnf")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=901139110]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.093160845, 0.093160845, 0.09316083, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=58110795]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Старт" type="Button" parent="VBoxContainer" unique_id=2133386739]
+layout_mode = 2
+text = "Начать игру"
+
+[node name="Выход" type="Button" parent="VBoxContainer" unique_id=91558586]
+layout_mode = 2
+text = "Выйти
+"
+
+[node name="Label" type="Label" parent="." unique_id=1448016965]
+layout_mode = 0
+offset_left = 229.0
+offset_top = 87.0
+offset_right = 619.0
+offset_bottom = 140.0
+text = "SILENT METROOMS"
+label_settings = SubResource("LabelSettings_g4v7s")
+horizontal_alignment = 1
