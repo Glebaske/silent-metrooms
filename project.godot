@@ -87,8 +87,13 @@ dash_back={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 
 rendering_device/d3d12/max_resource_descriptors=131072
 textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+lights_and_shadows/directional_shadow/size=1024
+shading/overrides/force_vertex_shading=true
+lights_and_shadows/positional_shadow/atlas_size=1024

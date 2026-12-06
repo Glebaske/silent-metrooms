@@ -43,14 +43,14 @@ mesh = SubResource("PrismMesh_o2tjn")
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1890215779]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.362046, 0.13948254, -1.2207255)
-light_color = Color(0.80527735, 0.210107, 0, 1)
-shadow_enabled = true
+light_color = Color(1, 0.6046315, 0.5010964, 1)
+distance_fade_enabled = true
 omni_range = 35.098
 omni_attenuation = 1.889
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="OmniLight3D2" unique_id=456945987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08911425, -0.06911771, 0.21327233)
-speed_scale = 1.8900000000000001
+speed_scale = 1.89
 process_material = SubResource("ParticleProcessMaterial_r3k50")
 draw_pass_1 = SubResource("QuadMesh_gybtl")
 
