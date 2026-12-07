@@ -458,7 +458,7 @@ billboard = 1
 texture = ExtResource("15_wu01b")
 
 [node name="Player" parent="." unique_id=377812929 instance=ExtResource("2_w8frs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.303503, 1, -3.229641)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.314692, 1, -27.22315)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=860293239]
 environment = SubResource("Environment_g4v7s")
