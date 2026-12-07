@@ -58,7 +58,6 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		head.rotate_y(-event.relative.x * mouse_sensitivity)
-		
 		pitch = clampf(pitch - event.relative.y * mouse_sensitivity, deg_to_rad(-89.0), deg_to_rad(89.0))
 		camera.rotation.x = pitch
 
@@ -91,7 +90,6 @@ func _physics_process(delta: float) -> void:
 		if is_airborn:
 			is_airborn = false
 			_play_landing_sound()
-
 		if Input.is_action_just_pressed("ui_accept"):
 			velocity.y = JUMP_VELOCITY
 
@@ -99,7 +97,6 @@ func _physics_process(delta: float) -> void:
 		velocity.x = lerp(velocity.x, direction.x * speed, delta * accel)
 		velocity.z = lerp(velocity.z, direction.z * speed, delta * accel)
 
-		# Звуки шагов
 		if horizontal_speed > 0.5:
 			step_distance += horizontal_speed * delta
 			if step_distance >= STEP_INTERVAL:
@@ -122,22 +119,18 @@ func _physics_process(delta: float) -> void:
 
 		if can_wallrun:
 			current_wallrun_time += delta
-
 			var wall_normal := get_wall_normal()
 			if wall_normal == Vector3.ZERO:
 				wall_normal = arm_left_raycast.get_collision_normal() if arm_left_raycast.is_colliding() else arm_right_raycast.get_collision_normal()
 			wall_normal.y = 0.0
 			wall_normal = wall_normal.normalized()
-
 			var forward := -head.global_transform.basis.z
 			forward.y = 0.0
 			forward = forward.normalized()
 			var along_wall := (forward - wall_normal * forward.dot(wall_normal)).normalized()
-
 			var target_wall_vel: Vector3 = along_wall * maxf(horizontal_speed, SPRINT_SPEED) - wall_normal * 1.5
 			velocity.x = lerp(velocity.x, target_wall_vel.x, delta * 10.0)
 			velocity.z = lerp(velocity.z, target_wall_vel.z, delta * 10.0)
-
 			if velocity.y > 0.0:
 				velocity.y -= GRAVITY * 0.75 * delta
 			else:
@@ -155,7 +148,6 @@ func _physics_process(delta: float) -> void:
 				else:
 					misc_dash_sfx.stream = DASH_UNAVAILABLE_WAV
 					misc_dash_sfx.play()
-
 		else:
 			velocity.y -= GRAVITY * delta
 
@@ -171,7 +163,6 @@ func _physics_process(delta: float) -> void:
 		and horizontal_speed >= wall_min_speed
 		and current_wallrun_time < max_wallrun_time
 	)
-
 	var target_tilt := 0.0
 	if active_wallrun:
 		if arm_left_raycast.is_colliding():
