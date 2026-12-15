@@ -36,9 +36,12 @@ panning_strength = 1.02
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1135633073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.362046, 0, 0)
 light_color = Color(0.72162646, 0.78197813, 0.9492312, 1)
-light_energy = 1.357
+light_energy = 0.741
+light_size = 0.071
+light_specular = 6.215
+light_bake_mode = 1
 shadow_enabled = true
 distance_fade_enabled = true
 distance_fade_begin = 117.21
-omni_range = 35.098
-omni_attenuation = 1.889
+omni_range = 16.138
+omni_attenuation = 1.276

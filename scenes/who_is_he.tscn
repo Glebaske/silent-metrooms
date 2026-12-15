@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d1uwnynqs03ok"]
+
+[ext_resource type="PackedScene" uid="uid://b7n502knsm4y7" path="res://models/WhoIsHE.fbx" id="1_td3o3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v3oq3"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="WhoIsHE" unique_id=1633275251 instance=ExtResource("1_td3o3")]
+
+[node name="Body_003" parent="metarig/Skeleton3D" parent_id_path=PackedInt32Array(714223339) index="0" unique_id=199960431]
+surface_material_override/0 = SubResource("StandardMaterial3D_v3oq3")
+surface_material_override/1 = SubResource("StandardMaterial3D_v3oq3")

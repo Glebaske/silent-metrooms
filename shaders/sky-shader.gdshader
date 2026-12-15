@@ -17,9 +17,9 @@ float cell_noise(vec3 p){
 
 // тут я хотел сделать шум туманности в небе но не успел
 //float value_noise(vec3 p) {
-    //vec3 i = floor(p); 
-    //vec3 f = fract(p); 
-    //vec3 u = f * f * (3.0 - 2.0 * f);
+	//vec3 i = floor(p); 
+	//vec3 f = fract(p); 
+	//vec3 u = f * f * (3.0 - 2.0 * f);
 //}
 
 void sky() {

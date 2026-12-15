@@ -42,11 +42,19 @@ mesh = SubResource("BoxMesh_xbl3o")
 [node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1890215779]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.362046, 0.13948254, -1.2207255)
 light_color = Color(1, 0.6046315, 0.5010964, 1)
-light_energy = 5.022
+light_energy = 2.473
+light_indirect_energy = 2.143
+light_size = 0.697
+light_specular = 0.324
+light_bake_mode = 1
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 0.725
+shadow_blur = 2.099
 distance_fade_enabled = true
-distance_fade_begin = 17.11
-omni_range = 18.743
-omni_attenuation = 1.889
+distance_fade_begin = 174.65
+omni_range = 11.867
+omni_attenuation = 1.12
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="OmniLight3D2" unique_id=456945987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.363369, -0.14796592, 0.007581234)

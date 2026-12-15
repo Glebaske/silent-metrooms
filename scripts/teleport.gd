@@ -11,19 +11,21 @@ func _physics_process(_delta: float) -> void:
 	if player.global_position.y < 0.0:
 		return
 
-	var offset := Vector2(
-		player.global_position.x - global_position.x,
-		player.global_position.z - global_position.z
-	)
+	var offset_x := player.global_position.x - global_position.x
+	var offset_z := player.global_position.z - global_position.z
+	var teleported := false
 
-	var current_dist := offset.length()
+	if abs(offset_x) > max_distance:
+		offset_x = -sign(offset_x) * (max_distance - margin)
+		teleported = true
 
-	if current_dist > max_distance:
-		var direction := offset.normalized()
-		var new_offset := -direction * (max_distance - margin)
+	if abs(offset_z) > max_distance:
+		offset_z = -sign(offset_z) * (max_distance - margin)
+		teleported = true
 
+	if teleported:
 		player.global_position = Vector3(
-			global_position.x + new_offset.x,
+			global_position.x + offset_x,
 			player.global_position.y,
-			global_position.z + new_offset.y
+			global_position.z + offset_z
 		)

@@ -6,6 +6,7 @@ extends Node
 @export var audio_player: Node
 
 @export var node_to_delete: Node
+@export var node_to_delete2: Node
 
 @export var node_to_show: Node3D
 
@@ -48,9 +49,7 @@ func _physics_process(_delta: float) -> void:
 			_activate_and_destroy()
 
 func _activate_and_destroy() -> void:
-	# Находим и полностью удаляем звуки шагов внутри игрока (где бы они ни лежали)
 	if is_instance_valid(player):
-		# Создаём заглушённую аудиошину, чтобы скрипт игрока не мог перебить громкость
 		var mute_bus_idx := AudioServer.get_bus_index("MutedFootsteps")
 		if mute_bus_idx == -1:
 			AudioServer.add_bus()
@@ -66,7 +65,6 @@ func _activate_and_destroy() -> void:
 				if "bus" in sfx:
 					sfx.bus = &"MutedFootsteps"
 
-
 	if is_instance_valid(node_to_delete):
 		node_to_delete.queue_free()
 
@@ -75,16 +73,42 @@ func _activate_and_destroy() -> void:
 
 	var has_fog := is_instance_valid(world_env) and world_env.environment != null
 	var has_audio := is_instance_valid(audio_player) and "volume_db" in audio_player
+	var has_particles := is_instance_valid(node_to_delete2)
 
-	if has_fog or has_audio:
-		var tween := create_tween()
+	if has_fog or has_audio or has_particles:
+		var tween := create_tween().set_parallel(true)
 		
 		if has_fog:
 			tween.tween_property(world_env.environment, "fog_density", 0.0, fade_duration)
 			
 		if has_audio:
-			tween.parallel().tween_property(audio_player, "volume_db", -80.0, fade_duration)
+			tween.tween_property(audio_player, "volume_db", -80.0, fade_duration)
 			tween.finished.connect(audio_player.stop)
+
+		if has_particles:
+			var faded := false
+			
+			# Если это GPUParticles3D или CPUParticles3D с назначенным мешем и материалом
+			if node_to_delete2 is GeometryInstance3D and "draw_pass_1" in node_to_delete2:
+				var mesh: Mesh = node_to_delete2.draw_pass_1
+				if mesh and mesh.get_surface_count() > 0:
+					var mat := mesh.surface_get_material(0)
+					if mat is BaseMaterial3D:
+						# Дублируем материал, чтобы не поменять прозрачность у других таких же частиц
+						var unique_mat := mat.duplicate() as BaseMaterial3D
+						node_to_delete2.material_override = unique_mat
+						tween.tween_property(unique_mat, "albedo_color:a", 0.0, fade_duration)
+						faded = true
+			
+			# Запасной вариант, если передан обычный 3D-меш или 2D-нода
+			if not faded:
+				if "transparency" in node_to_delete2:
+					tween.tween_property(node_to_delete2, "transparency", 1.0, fade_duration)
+				elif "modulate" in node_to_delete2:
+					tween.tween_property(node_to_delete2, "modulate:a", 0.0, fade_duration)
+				
+			tween.finished.connect(node_to_delete2.queue_free)
+
 			
 		tween.finished.connect(queue_free)
 	else:

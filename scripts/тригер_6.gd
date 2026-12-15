@@ -63,5 +63,6 @@ func _physics_process(delta: float) -> void:
 func _trigger_animation() -> void:
 	if is_instance_valid(animation_player) and animation_player.has_animation(animation_name):
 		animation_player.play(animation_name)
+		$"../../2/whoishe/WhoIsHE/AnimationPlayer".play("run")
 
 	queue_free()
