@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://x5rihhftd6cn"]
+
+[ext_resource type="Script" uid="uid://wbqwif7rfilv" path="res://dialogue_trigger.gd" id="1_yfs4d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rmgfo"]
+size = Vector3(6, 5, 5)
+
+[node name="DialogueTrigger" type="Area3D" unique_id=562400556]
+script = ExtResource("1_yfs4d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=982092316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_rmgfo")

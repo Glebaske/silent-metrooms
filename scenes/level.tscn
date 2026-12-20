@@ -27,6 +27,8 @@
 [ext_resource type="AudioStream" uid="uid://dg5mr7j2gtpka" path="res://sounds/train.wav" id="20_pqd0y"]
 [ext_resource type="PackedScene" uid="uid://dowjqjh2f533w" path="res://models/metro_2033_train/scene.gltf" id="21_5k0ak"]
 [ext_resource type="Script" uid="uid://cfgyvxok01q5y" path="res://scripts/label.gd" id="23_5k0ak"]
+[ext_resource type="Script" uid="uid://dwctvw21x8h2w" path="res://scenes/label_dialogues.gd" id="28_556r4"]
+[ext_resource type="PackedScene" uid="uid://x5rihhftd6cn" path="res://scenes/dialogue_trigger_area.tscn" id="29_7agi7"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g4v7s"]
 lifetime_randomness = 0.15
@@ -442,6 +444,9 @@ font_size = 19
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_73aao"]
+size = Vector3(6, 5, 5)
+
 [node name="Level" type="Node3D" unique_id=380208255]
 
 [node name="Node3D" type="Node3D" parent="." unique_id=1940666466]
@@ -551,6 +556,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3160515, 1, 1.5264416)
 
 [node name="Snow" type="GPUParticles3D" parent="Player" unique_id=1333364832]
 transform = Transform3D(2.1319199, 0, 0, 0, 1, 0, 0, 0, 2.1319199, 0, 7.735895, 0)
+visible = false
 amount = 2000
 lifetime = 0.52
 preprocess = 5.0
@@ -850,7 +856,7 @@ autoplay = &"RESET"
 [node name="WhoIsHE" parent="2/whoishe" unique_id=1633275251 instance=ExtResource("12_wu01b")]
 transform = Transform3D(1, 0, 0, 0, 1.0000002, 0, 0, 0, 1, -0.008590698, -1.1772146, 0)
 
-[node name="Skeleton3D" parent="2/whoishe/WhoIsHE/metarig" parent_id_path=PackedInt32Array(1633275251, 538361122) index="0" unique_id=714223339]
+[node name="Skeleton3D" parent="2/whoishe/WhoIsHE/metarig" parent_id_path=PackedInt32Array(1633275251, 720457230) index="0" unique_id=1808602133]
 transform = Transform3D(1, 7.1054274e-15, 1.0421607e-14, 0, 1, 0, 9.31333e-10, 0, 1, -1.5616417e-05, 0, 0.00215666)
 bones/9/rotation = Quaternion(0.039877, 0.727471, -0.837942, 0.614347)
 bones/14/rotation = Quaternion(-0.406646, -0.697209, 0.607443, 0.618183)
@@ -970,6 +976,7 @@ light_bake_mode = 1
 shadow_enabled = true
 
 [node name="randomcube" type="GridMap" parent="1" unique_id=1831583138]
+visible = false
 mesh_library = ExtResource("1_w7c3h")
 cell_size = Vector3(1, 1, 1)
 data = {
@@ -1043,7 +1050,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=2021751551]
+[node name="Label_start_phrase" type="Label" parent="CanvasLayer" unique_id=2021751551]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -1060,4 +1067,29 @@ text = "На улице холодно. Надо зайти куда-нибуд�
 label_settings = SubResource("LabelSettings_g4v7s")
 script = ExtResource("23_5k0ak")
 
+[node name="Label_dialogues" type="Label" parent="CanvasLayer" unique_id=156893649]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -273.5
+offset_top = -49.0
+offset_right = 273.5
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+label_settings = SubResource("LabelSettings_g4v7s")
+script = ExtResource("28_556r4")
+
+[node name="DialogueTriggerTest" parent="." unique_id=562400556 instance=ExtResource("29_7agi7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 1, -9)
+phrases = Array[String](["Первая фраза персонажа
+", "Вторая фраза
+"])
+
+[node name="CollisionShape3D" parent="DialogueTriggerTest" index="0" unique_id=982092316]
+shape = SubResource("BoxShape3D_73aao")
+
 [editable path="2/whoishe/WhoIsHE"]
+[editable path="DialogueTriggerTest"]
